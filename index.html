@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yao Ibrahim LASSIDAN — Cloud DevOps Junior</title>
+<meta name="description" content="Étudiant en Master 1 Cybersécurité, Cloud, Systèmes & Réseaux. Spécialisé DevOps, CI/CD, conteneurisation, automatisation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;
+  --bg2:#0c1220;
+  --bg3:#111c2e;
+  --green:#00e5a0;
+  --cyan:#38bdf8;
+  --amber:#fbbf24;
+  --red:#f87171;
+  --border:rgba(0,229,160,0.15);
+  --border2:rgba(56,189,248,0.15);
+  --text:#e2e8f0;
+  --muted:#64748b;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Syne',sans-serif;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;cursor:none}
+
+.cursor{position:fixed;width:10px;height:10px;background:var(--green);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,background .15s;mix-blend-mode:screen}
+.cursor-ring{position:fixed;width:32px;height:32px;border:1px solid rgba(0,229,160,0.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .08s linear,width .2s,height .2s,border-color .2s}
+body:has(a:hover) .cursor,.cursor.hover{width:18px;height:18px;background:var(--cyan)}
+body:has(a:hover) .cursor-ring,.cursor-ring.hover{width:48px;height:48px;border-color:rgba(56,189,248,0.5)}
+
+.grid-bg{position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,160,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,160,.025) 1px,transparent 1px);background-size:48px 48px;z-index:0;pointer-events:none}
+.noise{position:fixed;inset:0;opacity:.03;z-index:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(5,8,15,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav-brand{font-family:var(--mono);font-size:13px;color:var(--green);display:flex;align-items:center;gap:8px}
+.nav-brand span{color:var(--muted)}
+.nav-links{display:flex;gap:2px}
+.nav-links a{font-family:var(--mono);font-size:11px;color:var(--muted);text-decoration:none;padding:6px 14px;border:1px solid transparent;border-radius:4px;transition:all .2s}
+.nav-links a:hover{color:var(--green);border-color:var(--border);background:rgba(0,229,160,.05)}
+.nav-status{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:livepulse 2s ease-in-out infinite}
+@keyframes livepulse{0%,100%{opacity:1;box-shadow:0 0 8px var(--green)}50%{opacity:.4;box-shadow:0 0 3px var(--green)}}
+
+.wrap{position:relative;z-index:10;max-width:1000px;margin:0 auto;padding:0 2rem}
+
+#hero{padding:9rem 0 5rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.terminal-line{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+.terminal-line .p{color:var(--cyan)}
+.terminal-line .b{color:var(--amber)}
+.hero-name{font-size:clamp(2.8rem,6vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-2px;color:#fff}
+.hero-name .first{color:var(--green)}
+.hero-name .last{display:block;color:#fff}
+.hero-role{font-family:var(--mono);font-size:13px;color:var(--cyan);margin-top:1.2rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.role-tag{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.2);padding:3px 10px;border-radius:3px;font-size:10px}
+.hero-bio{color:var(--muted);font-size:15px;line-height:1.75;max-width:480px;margin-bottom:.8rem}
+.hero-avail{font-family:var(--mono);font-size:11px;color:var(--green);background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.2);display:inline-block;padding:6px 14px;border-radius:4px;margin-bottom:1.8rem}
+.hero-avail::before{content:'▶ '}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:12px;padding:11px 22px;border-radius:4px;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:6px;border:none}
+.btn-p{background:var(--green);color:#000;font-weight:700}
+.btn-p:hover{background:#1ffdb8;box-shadow:0 0 24px rgba(0,229,160,.4);transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--cyan);border:1px solid rgba(56,189,248,.3)}
+.btn-s:hover{background:rgba(56,189,248,.07);border-color:var(--cyan);box-shadow:0 0 14px rgba(56,189,248,.15)}
+
+.avatar-wrap{position:relative;flex-shrink:0}
+.avatar-hex{width:180px;height:180px;border-radius:20px;overflow:hidden;border:2px solid rgba(0,229,160,.3);box-shadow:0 0 40px rgba(0,229,160,.12),0 0 80px rgba(0,229,160,.06);position:relative}
+.avatar-hex img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.avatar-hex .fallback{width:100%;height:100%;background:linear-gradient(135deg,var(--bg3),var(--bg2));display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:48px;color:var(--green);font-weight:700}
+.avatar-ring{position:absolute;inset:-8px;border:1px solid rgba(0,229,160,.12);border-radius:28px;animation:rotatering 8s linear infinite}
+@keyframes rotatering{to{transform:rotate(360deg)}}
+.avatar-badge{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:var(--bg2);border:1px solid var(--border);padding:4px 12px;border-radius:20px;font-family:var(--mono);font-size:10px;color:var(--green);white-space:nowrap}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:3rem 0}
+
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:2rem}
+.sec-title{font-family:var(--mono);font-size:12px;color:var(--green);letter-spacing:3px;text-transform:uppercase;white-space:nowrap}
+.sec-line{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.sec-num{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+#pipeline{padding:4rem 0}
+.pipe-wrap{overflow-x:auto;padding:.5rem 0 1.5rem}
+.pipe-row{display:flex;align-items:center;gap:0;min-width:fit-content}
+.pipe-step{display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.pipe-box{width:96px;height:64px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:all .25s;position:relative;overflow:hidden}
+.pipe-box::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(0,229,160,.1),transparent);transition:left .4s}
+.pipe-step:hover .pipe-box::before{left:100%}
+.pipe-step:hover .pipe-box{border-color:var(--green);background:rgba(0,229,160,.05);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,229,160,.15)}
+.pipe-icon{font-size:20px}
+.pipe-lbl{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.pipe-st{font-size:9px;font-family:var(--mono)}
+.pipe-st.ok{color:var(--green)}
+.pipe-st.run{color:var(--cyan)}
+.pipe-st.fail{color:var(--red)}
+.pipe-name{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:6px;text-align:center;width:96px}
+.pipe-arrow{color:var(--muted);font-size:16px;padding:0 4px;flex-shrink:0}
+.running .pipe-box{border-color:var(--cyan);animation:runpulse 1.2s ease-in-out infinite}
+@keyframes runpulse{0%,100%{box-shadow:0 0 0 rgba(56,189,248,0);border-color:rgba(56,189,248,.4)}50%{box-shadow:0 0 18px rgba(56,189,248,.3);border-color:var(--cyan)}}
+.success .pipe-box{border-color:rgba(0,229,160,.4)}
+.failed .pipe-box{border-color:rgba(248,113,113,.4)}
+
+.terminal{background:#030609;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:1.2rem}
+.term-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:9px 16px;display:flex;align-items:center;gap:7px}
+.tdot{width:11px;height:11px;border-radius:50%}
+.td-r{background:#ff5f57}.td-y{background:#febc2e}.td-g{background:#28c840}
+.term-title{font-family:var(--mono);font-size:11px;color:var(--muted);margin-left:6px}
+.term-body{padding:14px 16px;font-family:var(--mono);font-size:11.5px;line-height:1.9;max-height:220px;overflow-y:auto}
+.tl{display:flex;gap:14px}
+.tt{color:var(--muted);flex-shrink:0}
+.tlv-i{color:var(--cyan)}.tlv-o{color:var(--green)}.tlv-w{color:var(--amber)}
+.tm{color:var(--text)}
+
+#skills{padding:4rem 0}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:13px 14px;transition:all .2s}
+.skill-card:hover{border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.03);transform:translateY(-2px)}
+.skill-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.skill-name{font-family:var(--mono);font-size:12px;color:var(--text)}
+.skill-pct{font-family:var(--mono);font-size:10px;color:var(--green)}
+.skill-bar{height:2px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.skill-cat{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:4px}
+
+#experience{padding:4rem 0}
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--green),var(--cyan),transparent)}
+.tl-item{position:relative;margin-bottom:2.5rem}
+.tl-dot{position:absolute;left:-25px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--green);box-shadow:0 0 8px rgba(0,229,160,.4)}
+.tl-date{font-family:var(--mono);font-size:10px;color:var(--green);margin-bottom:4px}
+.tl-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:2px}
+.tl-org{font-family:var(--mono);font-size:11px;color:var(--cyan);margin-bottom:10px}
+.tl-body{color:var(--muted);font-size:13.5px;line-height:1.7}
+.tl-body ul{padding-left:16px;margin-top:6px}
+.tl-body li{margin-bottom:4px}
+.tl-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ttag{font-family:var(--mono);font-size:10px;color:var(--cyan);background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.15);padding:2px 8px;border-radius:3px}
+
+#certs{padding:4rem 0}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cert-card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px;display:flex;gap:12px;align-items:flex-start;transition:all .2s}
+.cert-card:hover{border-color:rgba(0,229,160,.3);background:rgba(0,229,160,.03)}
+.cert-icon{font-size:24px;flex-shrink:0;width:40px;height:40px;background:rgba(0,229,160,.08);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.cert-name{font-size:13px;font-weight:600;color:#fff;margin-bottom:3px}
+.cert-meta{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.cert-status{font-family:var(--mono);font-size:9px;margin-top:5px;padding:2px 8px;border-radius:3px;display:inline-block}
+.status-done{background:rgba(0,229,160,.1);color:var(--green);border:1px solid rgba(0,229,160,.2)}
+.status-wip{background:rgba(251,191,36,.1);color:var(--amber);border:1px solid rgba(251,191,36,.2)}
+
+#contact{padding:4rem 0}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.contact-card{background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:14px 16px;display:flex;align-items:center;gap:12px;text-decoration:none;transition:all .2s}
+.contact-card:hover{border-color:var(--green);background:rgba(0,229,160,.04);transform:translateX(3px)}
+.cc-icon{font-size:18px;width:38px;height:38px;background:rgba(0,229,160,.07);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cc-lbl{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.cc-val{font-size:13px;color:var(--text);font-weight:600;margin-top:1px}
+
+footer{border-top:1px solid var(--border);padding:1.5rem;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--bg2)}
+footer span{color:var(--green)}
+
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:rgba(0,229,160,.3);border-radius:2px}
+
+@media(max-width:700px){
+  #hero{grid-template-columns:1fr;gap:2rem}
+  .avatar-wrap{display:flex;justify-content:center}
+  nav{padding:.8rem 1.2rem}
+  .nav-links{display:none}
+  .wrap{padding:0 1.2rem}
+}
+
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div class="grid-bg"></div>
+<div class="noise"></div>
+
+<nav>
+  <div class="nav-brand"><span>~/</span>yao-ibrahim.dev</div>
+  <div class="nav-links">
+    <a href="#hero">home</a>
+    <a href="#pipeline">pipeline</a>
+    <a href="#skills">skills</a>
+    <a href="#experience">expérience</a>
+    <a href="#formation">formation</a>
+    <a href="#certs">certs</a>
+    <a href="#contact">contact</a>
+  </div>
+  <div class="nav-status"><div class="dot-live"></div><span>open to work</span></div>
+</nav>
+
+<main>
+<div class="wrap">
+
+<!-- HERO -->
+<section id="hero" class="fade-in">
+  <div class="hero-left">
+    <div class="terminal-line">
+      <span class="p">~/portfolio</span>
+      <span style="color:var(--muted)">on</span>
+      <span class="b">⎇ main</span>
+      <span id="typewriter" style="font-family:var(--mono);font-size:12px;color:var(--green)"></span>
+    </div>
+    <h1 class="hero-name">
+      <span class="first">Yao Ibrahim</span>
+      <span class="last">LASSIDAN</span>
+    </h1>
+    <div class="hero-role">
+      Cloud DevOps Junior
+      <span class="role-tag">Alternance 2026/2027</span>
+      <span class="role-tag">Île-de-France</span>
+    </div>
+    <p class="hero-bio">Étudiant en M1 Cybersécurité, Cloud, Systèmes &amp; Réseaux à l'ESTIAM Paris. Je me spécialise dans le Cloud et le DevOps — CI/CD, conteneurisation, automatisation et infrastructure as code.</p>
+    <div class="hero-avail">Disponible immédiatement · Rythme 4j entreprise / 1j école</div>
+    <div class="hero-btns">
+      <a href="#experience" class="btn btn-p">./voir-projets.sh</a>
+      <a href="#contact" class="btn btn-s">ssh yao@lassidan.dev</a>
+    </div>
+  </div>
+  <div class="avatar-wrap">
+    <div class="avatar-hex">
+      <img
+        src="https://res.cloudinary.com/dpplycgrm/image/upload/v1775813133/ChatGPT_Image_13_f%C3%A9vr._2026_13_18_34_l9gnee.png"
+        alt="Yao Ibrahim LASSIDAN"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+      >
+      <div class="fallback" style="display:none">YL</div>
+    </div>
+    <div class="avatar-ring"></div>
+    <div class="avatar-badge">🟢 Alternance 2026</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PIPELINE -->
+<section id="pipeline" class="fade-in">
+  <div class="sec-head">
+    <span class="sec-title">// Pipeline CI/CD</span>
+    <div class="sec-line"></div>
+    <span class="sec-num">01</span>
+    <button onclick="runPipe()" style="font-family:var(--mono);font-size:11px;color:var(--green);background:rgba(0,229,160,.08);border:1px solid var(--border);padding:5px 13px;border-radius:4px;cursor:pointer;margin-left:8px">▶ run</button>
+  </div>
+
+  <div class="pipe-wrap">
+    <div class="pipe-row" id="pipe-row">
+      <div class="pipe-step success" id="ps0">
+        <div class="pipe-box"><span class="pipe-icon">📦</span><span class="pipe-lbl">commit</span><span class="pipe-st ok" id="pst0">✓</span></div>
+        <div class="pipe-name">git push</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step success" id="ps1">
+        <div class="pipe-box"><span class="pipe-icon">🔍</span><span class="pipe-lbl">lint</span><span class="pipe-st ok" id="pst1">✓</span></div>
+        <div class="pipe-name">code analysis</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step success" id="ps2">
+        <div class="pipe-box"><span class="pipe-icon">🧪</span><span class="pipe-lbl">test</span><span class="pipe-st ok" id="pst2">✓ pass</span></div>
+        <div class="pipe-name">unit + integ</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step success" id="ps3">
+        <div class="pipe-box"><span class="pipe-icon">🐳</span><span class="pipe-lbl">docker</span><span class="pipe-st ok" id="pst3">✓</span></div>
+        <div class="pipe-name">build image</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step success" id="ps4">
+        <div class="pipe-box"><span class="pipe-icon">🔒</span><span class="pipe-lbl">scan</span><span class="pipe-st ok" id="pst4">✓ clean</span></div>
+        <div class="pipe-name">trivy / wazuh</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step success" id="ps5">
+        <div class="pipe-box"><span class="pipe-icon">📤</span><span class="pipe-lbl">push ACR</span><span class="pipe-st ok" id="pst5">✓</span></div>
+        <div class="pipe-name">azure registry</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step success" id="ps6">
+        <div class="pipe-box"><span class="pipe-icon">☸️</span><span class="pipe-lbl">AKS deploy</span><span class="pipe-st ok" id="pst6">✓ live</span></div>
+        <div class="pipe-name">k8s rollout</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="term-bar"><div class="tdot td-r"></div><div class="tdot td-y"></div><div class="tdot td-g"></div><span class="term-title">jenkins.log — pipeline #2847 · Node.js app → AKS</span></div>
+    <div class="term-body" id="term-log">
+      <div class="tl"><span class="tt">10:42:01</span><span class="tlv-i">INFO</span><span class="tm">Webhook reçu depuis github.com/yao-ibrahim/app</span></div>
+      <div class="tl"><span class="tt">10:42:02</span><span class="tlv-i">INFO</span><span class="tm">Démarrage pipeline — branche: main</span></div>
+      <div class="tl"><span class="tt">10:42:06</span><span class="tlv-o"> OK </span><span class="tm">ESLint — 0 erreurs, 1 warning</span></div>
+      <div class="tl"><span class="tt">10:42:20</span><span class="tlv-o"> OK </span><span class="tm">Tests unitaires passés en 14.2s</span></div>
+      <div class="tl"><span class="tt">10:42:38</span><span class="tlv-i">INFO</span><span class="tm">Build image yao/app:sha-a4c91f2</span></div>
+      <div class="tl"><span class="tt">10:42:55</span><span class="tlv-o"> OK </span><span class="tm">Image construite — 174MB, 11 layers</span></div>
+      <div class="tl"><span class="tt">10:42:56</span><span class="tlv-o"> OK </span><span class="tm">Trivy scan: 0 CRITICAL, 0 HIGH CVEs</span></div>
+      <div class="tl"><span class="tt">10:43:04</span><span class="tlv-o"> OK </span><span class="tm">Push vers Azure Container Registry (ACR)</span></div>
+      <div class="tl"><span class="tt">10:43:12</span><span class="tlv-o"> OK </span><span class="tm">kubectl apply — manifests YAML appliqués</span></div>
+      <div class="tl"><span class="tt">10:43:18</span><span class="tlv-o"> OK </span><span class="tm">Azure MySQL SSL — connexion établie, migrations OK</span></div>
+      <div class="tl"><span class="tt">10:43:20</span><span class="tlv-o"> OK </span><span class="tm" style="color:var(--green);font-weight:600">✓ Déploiement AKS réussi — 3/3 pods healthy (1m 19s)</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="fade-in">
+  <div class="sec-head">
+    <span class="sec-title">// Stack & Compétences</span>
+    <div class="sec-line"></div>
+    <span class="sec-num">02</span>
+  </div>
+  <div class="skills-grid" id="skills-grid"></div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fade-in">
+  <div class="sec-head">
+    <span class="sec-title">// Expériences & Projets</span>
+    <div class="sec-line"></div>
+    <span class="sec-num">03</span>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Janvier 2026 · Projet Personnel — Paris</div>
+      <div class="tl-title">Infrastructure CI/CD Cloud (Profil Junior)</div>
+      <div class="tl-org">Projet Personnel</div>
+      <div class="tl-body">
+        <ul>
+          <li>Industrialisation du déploiement d'une application <strong style="color:#fff">Node.js</strong> via une chaîne CI/CD automatisée</li>
+          <li>Pipelines <strong style="color:#fff">Jenkins as Code</strong> déclenchés par GitHub Webhooks (build, tests, déploiement)</li>
+          <li>Conteneurisation <strong style="color:#fff">Docker</strong> et gestion du versionnement des images sur <strong style="color:#fff">Azure Container Registry (ACR)</strong></li>
+          <li>Déploiement sur <strong style="color:#fff">Kubernetes (AKS)</strong> avec manifests YAML — Deployments, Services LoadBalancer</li>
+          <li>Connexion sécurisée à <strong style="color:#fff">Azure MySQL (SSL)</strong> et automatisation des migrations</li>
+          <li>Troubleshooting applicatif et infrastructure (logs Jenkins, Docker, Kubernetes)</li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="ttag">Jenkins</span><span class="ttag">GitHub</span><span class="ttag">Node.js</span><span class="ttag">Docker</span><span class="ttag">ACR</span><span class="ttag">Kubernetes (AKS)</span><span class="ttag">YAML</span><span class="ttag">Azure MySQL</span>
+      </div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot" style="border-color:var(--cyan)"></div>
+      <div class="tl-date">Mars 2025 → Avril 2025 · Projet Académique — Gentilly, Île-de-France</div>
+      <div class="tl-title">Déploiement Microsoft 365 & Azure</div>
+      <div class="tl-org">ESTIAM Paris</div>
+      <div class="tl-body">
+        <ul>
+          <li>Déploiement d'un tenant <strong style="color:#fff">Microsoft 365 (200 utilisateurs)</strong> avec Windows Server 2022, AD DS et Entra ID Connect</li>
+          <li>Administration Exchange Online, Teams, SharePoint et Intune</li>
+          <li>Politiques de sécurité : <strong style="color:#fff">MFA, accès conditionnel, DLP, géorestriction</strong></li>
+          <li>Configuration réseau Azure sécurisé — VNet, sous-réseaux, NSG, accès public restreint</li>
+          <li>Supervision et détection de menaces via <strong style="color:#fff">KQL</strong> (analyse de logs, IP sources, sévérité)</li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="ttag">M365</span><span class="ttag">Windows Server 2022</span><span class="ttag">AD</span><span class="ttag">Entra ID</span><span class="ttag">Exchange</span><span class="ttag">Intune</span><span class="ttag">NSG</span><span class="ttag">MFA</span><span class="ttag">KQL</span>
+      </div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot" style="border-color:var(--amber)"></div>
+      <div class="tl-date">Janvier 2025 → Février 2025 · Projet Académique — Paris</div>
+      <div class="tl-title">Application Web conteneurisée sur AWS</div>
+      <div class="tl-org">ESTIAM Paris</div>
+      <div class="tl-body">
+        <ul>
+          <li>Développement d'une application <strong style="color:#fff">Full Stack</strong> — Node.js, React, PostgreSQL</li>
+          <li>Déploiement AWS : EC2 pour l'app, <strong style="color:#fff">RDS PostgreSQL</strong> pour la BDD</li>
+          <li>Gestion des accès via <strong style="color:#fff">IAM</strong> (rôles et politiques)</li>
+          <li>Reverse proxy <strong style="color:#fff">NGINX</strong> pour le routage frontend/backend</li>
+          <li>Conteneurisation Docker + Docker Compose, automatisation avec <strong style="color:#fff">Ansible</strong></li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="ttag">Node.js</span><span class="ttag">React</span><span class="ttag">PostgreSQL</span><span class="ttag">AWS EC2</span><span class="ttag">RDS</span><span class="ttag">IAM</span><span class="ttag">NGINX</span><span class="ttag">Docker</span><span class="ttag">Ansible</span>
+      </div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot" style="border-color:#a855f7"></div>
+      <div class="tl-date">2025 · Projet Personnel — En ligne</div>
+      <div class="tl-title">Dictionnaire du Jargon Ivoirien</div>
+      <div class="tl-org">Projet Personnel · <a href="https://dictionnaireivoirien.com/" target="_blank" style="color:var(--cyan);text-decoration:none">🔗 Voir le site</a></div>
+      <div class="tl-body">
+        <ul>
+          <li>Conception et développement d'un <strong style="color:#fff">dictionnaire en ligne</strong> dédié au jargon ivoirien — nouchi et français populaire de Côte d'Ivoire</li>
+          <li>Objectif : valoriser la culture linguistique ivoirienne et rendre les expressions locales accessibles à tous</li>
+          <li>Interface simple et intuitive, contenu ouvert et collaboratif</li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="ttag">Web Development</span><span class="ttag">Vibe Coding</span><span class="ttag">Culture ivoirienne</span><span class="ttag">Open Education</span>
+      </div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot" style="border-color:var(--muted)"></div>
+      <div class="tl-date">Depuis Janvier 2023 · Intérim — Paris</div>
+      <div class="tl-title">Technicien Support Informatique</div>
+      <div class="tl-org">Antares</div>
+      <div class="tl-body">
+        <ul>
+          <li>Gestion des incidents : diagnostic, résolution et suivi des demandes de support</li>
+          <li>Installation, configuration et mise en service de postes, périphériques et réseaux Wi-Fi</li>
+          <li>Brassage et câblage réseau RJ45, organisation dans les baies informatiques</li>
+          <li>Maintenance et vérification des équipements lors d'interventions sur site</li>
+        </ul>
+      </div>
+      <div class="tl-tags">
+        <span class="ttag">Support N1</span><span class="ttag">Câblage réseau</span><span class="ttag">Wi-Fi</span><span class="ttag">Maintenance</span>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FORMATION -->
+<section id="formation" class="fade-in">
+  <div class="sec-head">
+    <span class="sec-title">// Formation</span>
+    <div class="sec-line"></div>
+    <span class="sec-num">04</span>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot" style="border-color:var(--green)"></div>
+      <div class="tl-date">2025 → 2027 · En cours</div>
+      <div class="tl-title">Master — Cyber Security Cloud System &amp; Network</div>
+      <div class="tl-org">ESTIAM Paris</div>
+      <div class="tl-body">
+        Cisco CCNA Security, Développement d'applications mobiles, Java C#, JavaScript avancé, Business Intelligence, Méthodes Agile &amp; Scrum, Administration OS Serveurs.
+        <br><br>
+        <span style="color:var(--amber);font-family:var(--mono);font-size:11px">⏳ Certification Cisco Security prévue mai 2025</span>
+      </div>
+      <div class="tl-tags">
+        <span class="ttag">Cloud</span><span class="ttag">Cybersécurité</span><span class="ttag">CCNA Security</span><span class="ttag">Agile/Scrum</span><span class="ttag">Java C#</span><span class="ttag">JS avancé</span>
+      </div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot" style="border-color:var(--cyan)"></div>
+      <div class="tl-date">2021 → 2024 · Diplômé</div>
+      <div class="tl-title">Bachelor — Data &amp; Application Design</div>
+      <div class="tl-org">ESTIAM Paris</div>
+      <div class="tl-body">
+        Développement d'applications mobiles, Java C#, JavaScript avancé, Business Intelligence, Méthodes Agile &amp; Scrum, Cisco CCNA Security, Administration OS Serveurs.
+      </div>
+      <div class="tl-tags">
+        <span class="ttag">Data</span><span class="ttag">Dev Mobile</span><span class="ttag">Java</span><span class="ttag">C#</span><span class="ttag">BI</span><span class="ttag">Scrum</span>
+      </div>
+    </div>
+
+    <div class="tl-item fade-in">
+      <div class="tl-dot" style="border-color:var(--muted)"></div>
+      <div class="tl-date">2019 → 2020</div>
+      <div class="tl-title">Baccalauréat Général (D)</div>
+      <div class="tl-org">Collège Le Bon Samaritain — Abidjan</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" class="fade-in">
+  <div class="sec-head">
+    <span class="sec-title">// Certifications</span>
+    <div class="sec-line"></div>
+    <span class="sec-num">05</span>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card"><div class="cert-icon">☁️</div><div><div class="cert-name">Azure Fundamentals (AZ-900)</div><div class="cert-meta">Microsoft Azure · 2026</div><div class="cert-status status-wip">⏳ En cours</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🛡️</div><div><div class="cert-name">Cisco CCNA Security</div><div class="cert-meta">Cisco · prévu mai 2025</div><div class="cert-status status-wip">⏳ En cours</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🌐</div><div><div class="cert-name">CCNV — Introduction aux réseaux</div><div class="cert-meta">Cisco · 2023</div><div class="cert-status status-done">✓ Obtenu</div></div></div>
+    <div class="cert-card"><div class="cert-icon">🐳</div><div><div class="cert-name">Introduction à Docker</div><div class="cert-meta">OpenClassrooms · 2024</div><div class="cert-status status-done">✓ Obtenu</div></div></div>
+    <div class="cert-card"><div class="cert-icon">⚙️</div><div><div class="cert-name">Orchestrez vos conteneurs avec Kubernetes</div><div class="cert-meta">OpenClassrooms · 2024</div><div class="cert-status status-done">✓ Obtenu</div></div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-in">
+  <div class="sec-head">
+    <span class="sec-title">// Contact</span>
+    <div class="sec-line"></div>
+    <span class="sec-num">06</span>
+  </div>
+  <div class="contact-grid">
+    <a href="mailto:yao.lassidan@estiam.com" class="contact-card">
+      <div class="cc-icon">📧</div>
+      <div><div class="cc-lbl">email</div><div class="cc-val">yao.lassidan@estiam.com</div></div>
+    </a>
+    <a href="tel:0749988504" class="contact-card">
+      <div class="cc-icon">📱</div>
+      <div><div class="cc-lbl">téléphone</div><div class="cc-val">07 49 98 85 04</div></div>
+    </a>
+    <a href="https://linkedin.com" target="_blank" class="contact-card">
+      <div class="cc-icon">💼</div>
+      <div><div class="cc-lbl">linkedin</div><div class="cc-val">Yao Ibrahim LASSIDAN</div></div>
+    </a>
+    <a href="https://github.com/yao-ibrahim" target="_blank" class="contact-card">
+      <div class="cc-icon">🐙</div>
+      <div><div class="cc-lbl">github</div><div class="cc-val">github.com/yao-ibrahim</div></div>
+    </a>
+    <a href="#" class="contact-card">
+      <div class="cc-icon">📍</div>
+      <div><div class="cc-lbl">localisation</div><div class="cc-val">Gentilly (94250) · Île-de-France</div></div>
+    </a>
+    <a href="#" class="contact-card">
+      <div class="cc-icon">🚗</div>
+      <div><div class="cc-lbl">mobilité</div><div class="cc-val">Permis A & B · Île-de-France</div></div>
+    </a>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <span>yao-ibrahim.dev</span> · M1 Cyber Security Cloud System & Network · ESTIAM Paris · <span id="year"></span>
+</footer>
+
+<script>
+// cursor
+const cur = document.getElementById('cursor'), ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX+'px'; cur.style.top = e.clientY+'px';
+  setTimeout(() => { ring.style.left = e.clientX+'px'; ring.style.top = e.clientY+'px'; }, 80);
+});
+
+// year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// typewriter
+const phrases = ['whoami', 'kubectl get pods', 'docker build .', 'terraform plan', 'ansible-playbook site.yml', 'git push origin main'];
+let pi=0, ci=0, del=false, wait=false;
+const tw = document.getElementById('typewriter');
+function typeLoop() {
+  if(wait){wait=false;setTimeout(typeLoop,1600);return}
+  const p=phrases[pi];
+  if(!del){if(ci<=p.length){tw.textContent=p.slice(0,ci)+'█';ci++;setTimeout(typeLoop,75)}else{del=true;wait=true;typeLoop()}}
+  else{if(ci>=0){tw.textContent=p.slice(0,ci)+'█';ci--;setTimeout(typeLoop,38)}else{del=false;pi=(pi+1)%phrases.length;typeLoop()}}
+}
+typeLoop();
+
+// skills data
+const skills = [
+  {n:'Docker',p:92,c:'Conteneurisation'},{n:'Kubernetes (AKS)',p:85,c:'Orchestration'},
+  {n:'Jenkins',p:84,c:'CI/CD'},{n:'GitHub Actions',p:80,c:'CI/CD'},
+  {n:'Terraform',p:78,c:'IaC'},{n:'Ansible',p:76,c:'Automatisation'},
+  {n:'Azure',p:82,c:'Cloud'},{n:'AWS',p:75,c:'Cloud'},
+  {n:'GCP',p:60,c:'Cloud'},{n:'Linux',p:90,c:'OS'},
+  {n:'Active Directory',p:80,c:'Microsoft'},{n:'Microsoft 365',p:85,c:'Microsoft'},
+  {n:'Entra ID',p:78,c:'IAM'},{n:'Wazuh',p:68,c:'Sécurité'},
+  {n:'GNS3',p:72,c:'Réseaux'},{n:'VMware',p:70,c:'Virtualisation'},
+];
+const sg = document.getElementById('skills-grid');
+skills.forEach(s => {
+  sg.innerHTML += `<div class="skill-card"><div class="skill-top"><span class="skill-name">${s.n}</span><span class="skill-pct">${s.p}%</span></div><div class="skill-bar"><div class="skill-fill" data-p="${s.p}"></div></div><div class="skill-cat">${s.c}</div></div>`;
+});
+
+// fade in observer
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)} });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+// skill bars on visible
+const skillObs = new IntersectionObserver(entries => {
+  if(entries[0].isIntersecting){
+    document.querySelectorAll('.skill-fill').forEach(el => {el.style.width=el.dataset.p+'%'});
+    skillObs.disconnect();
+  }
+},{threshold:0.2});
+skillObs.observe(sg);
+
+// pipeline run
+const pipeData = [
+  {icon:'📦',lbl:'commit',msg:'Réception webhook GitHub...'},
+  {icon:'🔍',lbl:'lint',msg:'ESLint + analyse statique...'},
+  {icon:'🧪',lbl:'test',msg:'Exécution des tests...'},
+  {icon:'🐳',lbl:'docker',msg:'Build image Docker...'},
+  {icon:'🔒',lbl:'scan',msg:'Trivy + Wazuh scan...'},
+  {icon:'📤',lbl:'push ACR',msg:'Push vers Azure Container Registry...'},
+  {icon:'☸️',lbl:'AKS deploy',msg:'kubectl apply — rollout AKS...'},
+];
+
+function runPipe(){
+  for(let i=0;i<7;i++){
+    const ps=document.getElementById('ps'+i);
+    ps.className='pipe-step';
+    document.getElementById('pst'+i).className='pipe-st';
+    document.getElementById('pst'+i).textContent='queued';
+  }
+  const log=document.getElementById('term-log');
+  log.innerHTML='';
+  addLog('INFO','Pipeline #'+Math.floor(Math.random()*9000+1000)+' déclenché');
+  let step=0;
+  function next(){
+    if(step>=7)return;
+    document.getElementById('ps'+step).className='pipe-step running';
+    const st=document.getElementById('pst'+step);
+    st.className='pipe-st run'; st.textContent='...';
+    addLog('INFO',pipeData[step].msg);
+    setTimeout(()=>{
+      document.getElementById('ps'+step).className='pipe-step success';
+      st.className='pipe-st ok'; st.textContent='✓';
+      addLog(' OK ',pipeData[step].lbl+' — succès');
+      step++; if(step<7)next(); else addLog(' OK ','✓ Déploiement AKS réussi!');
+    },500+Math.random()*700);
+  }
+  next();
+}
+
+function addLog(lvl,msg){
+  const log=document.getElementById('term-log');
+  const now=new Date().toTimeString().slice(0,8);
+  const cls=lvl===' OK '?'tlv-o':lvl==='WARN'?'tlv-w':'tlv-i';
+  const div=document.createElement('div');
+  div.className='tl';
+  div.innerHTML=`<span class="tt">${now}</span><span class="${cls}">${lvl}</span><span class="tm">${msg}</span>`;
+  log.appendChild(div);
+  log.scrollTop=log.scrollHeight;
+}
+</script>
+</body>
+</html>
